@@ -1,0 +1,272 @@
+
+/* GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* BASIC SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #2b101b;
+    color: #f7e8d0;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+/* MAIN AREA */
+#birthday-app {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* EACH PAGE */
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 45px 22px;
+    text-align: center;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at top, #64283b 0%, #351522 55%, #200d16 100%);
+
+    animation: fadeIn 1s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADINGS */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #f5d9ad;
+    margin: 15px 0;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: #e9bd91;
+    margin: 12px 0 22px;
+}
+
+p {
+    font-size: 21px;
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 8px auto;
+}
+
+/* SMALL HEADING */
+.small-heading {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #d9ad87;
+    margin-bottom: 20px;
+}
+
+/* DECORATIONS */
+.opening-decoration {
+    font-size: 100px;
+    margin: 35px 0;
+    cursor: pointer;
+    animation: float 2s infinite ease-in-out;
+}
+
+.decoration {
+    font-size: 65px;
+    margin: 15px;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+.touch-text {
+    font-size: 17px;
+    color: #e7c5a3;
+}
+
+/* BUTTON */
+button {
+    margin-top: 35px;
+    padding: 13px 30px;
+    border: 1px solid #d7ad82;
+    border-radius: 30px;
+
+    background: #6d293e;
+    color: #fff0d8;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #a44b60;
+    transform: translateY(-3px);
+}
+
+/* GALLERY */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    width: 100%;
+    max-width: 650px;
+    margin-top: 25px;
+}
+
+.photo {
+    width: min(100%, 260px);
+    padding: 10px;
+    background: #f1dfc5;
+    color: #512536;
+    box-shadow: 0 8px 25px #160811;
+    transform: rotate(-2deg);
+}
+
+.photo:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.photo small {
+    display: block;
+    font-size: 17px;
+    padding: 10px 0 4px;
+}
+
+/* LETTER */
+.letter {
+    width: 100%;
+    max-width: 520px;
+    padding: 28px 23px;
+
+    background: #f1dfc5;
+    color: #512536;
+
+    border: 5px double #b98a65;
+    box-shadow: 0 10px 30px #160811;
+
+    text-align: left;
+}
+
+.letter h1 {
+    color: #713248;
+    font-size: 32px;
+}
+
+.letter p {
+    font-size: 19px;
+    margin: 15px 0;
+}
+
+/* CAKE */
+.cake {
+    font-size: 110px;
+    margin: 35px 0;
+    animation: float 2s infinite ease-in-out;
+}
+
+/* FINAL PAGE */
+.final-decoration {
+    font-size: 75px;
+}
+
+.final-heart {
+    font-size: 65px;
+    margin-top: 20px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.signature {
+    font-style: italic;
+    color: #e8bc96;
+    margin-top: 25px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+
+    .page {
+        padding: 35px 18px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    p {
+        font-size: 19px;
+    }
+
+    .opening-decoration {
+        font-size: 85px;
+    }
+
+    .photo {
+        width: 85%;
+        max-width: 300px;
+    }
+
+    .photo img {
+        height: 260px;
+    }
+
+    .letter {
+        padding: 22px 18px;
+    }
+}
